@@ -1,0 +1,44 @@
+{
+  "skill_name": "pr-best-practices",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Can you analyze PR #1 from the torvalds/linux repo and add any engineering best practices you find to a BEST_PRACTICES.md file?",
+      "expected_output": "The skill asks for confirmation or proceeds to fetch PR data, analyzes review comments, deduces engineering principles, and creates/updates a BEST_PRACTICES.md with structured findings including before/after code examples and principle explanations.",
+      "files": [],
+      "expectations": [
+        "Skill fetches the PR details using GitHub MCP tools",
+        "Skill extracts review comments from the PR",
+        "Skill produces a BEST_PRACTICES.md file with at least one principle documented",
+        "BEST_PRACTICES.md includes a 'What Not To Do' section with a code example",
+        "BEST_PRACTICES.md includes a 'What To Do' section with a code example",
+        "BEST_PRACTICES.md includes a category heading (e.g. Readability, Error Handling, etc.)",
+        "BEST_PRACTICES.md includes a source reference back to the PR number"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'd like to build up our team's best practices guide from code reviews. Can you go through PR #45 in this repo and extract what our reviewers care about?",
+      "expected_output": "The skill detects the current repo from git remote, fetches PR #45's review data, analyzes each comment thread, deduces principles, and appends findings to BEST_PRACTICES.md with proper before/after examples. Provides a summary of what was added.",
+      "files": [],
+      "expectations": [
+        "Skill attempts to detect the repo owner/repo from git remote",
+        "Skill fetches review comments for the specified PR",
+        "Output includes a summary of how many threads were analyzed",
+        "Output includes a summary of how many principles were added or skipped",
+        "BEST_PRACTICES.md is created or updated",
+        "Each principle has a clear one-sentence rule statement"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "analyze pr reviews",
+      "expected_output": "The skill asks the user for the PR number since none was provided, then proceeds with the analysis workflow.",
+      "files": [],
+      "expectations": [
+        "Skill asks the user for a PR number when none is provided",
+        "Skill does not silently fail or produce an empty output"
+      ]
+    }
+  ]
+}
